@@ -33,7 +33,7 @@ def og_html(kind, score=None, band=None):
     if kind == "main":
         headline = "Can you spot the<br><span class='grad'>AI scam?</span>"
         sub = "10 realistic scenarios · 3 minutes · free"
-        chip = "A POIDH AI-safety bounty build"
+        chip = "POIDH bounty #1586 · AI scam detection game"
         big = ""
     else:
         title, _ = grade(score)
