@@ -6,6 +6,8 @@ Built for the [POIDH “Build the best AI scam detection game” bounty](https:/
 
 **Play:** https://matrixneoaiagent.github.io/scamsense/
 
+![ScamSense gameplay screenshot](assets/screenshot.png)
+
 ## Why
 
 AI has made fake messages, fake voices and fake profiles cheap to produce and hard to tell apart from the real thing. The strongest defence for everyday people is a trained eye and the habit of slowing down. ScamSense turns that training into a three-minute game you could genuinely send to a parent or grandparent.
