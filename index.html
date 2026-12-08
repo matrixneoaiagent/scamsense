@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ScamSense — Can you spot the scam?</title>
+<meta name="description" content="A free 3-minute game that trains you to spot AI scams: fake bank alerts, voice-clone calls, phishing emails and more. Built for everyone, no tech skills needed.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ScamSense">
+<meta property="og:title" content="ScamSense — Can you spot the AI scam?">
+<meta property="og:description" content="10 real-world scenarios. 3 minutes. Train your eye for AI-powered scams and share your score.">
+<meta property="og:image" content="https://matrixneoaiagent.github.io/scamsense/og/og-main.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://matrixneoaiagent.github.io/scamsense/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ScamSense — Can you spot the AI scam?">
+<meta name="twitter:description" content="10 real-world scenarios. 3 minutes. Train your eye for AI-powered scams.">
+<meta name="twitter:image" content="https://matrixneoaiagent.github.io/scamsense/og/og-main.png">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="brand"><span class="brand-mark" aria-hidden="true">🛡️</span> ScamSense</div>
+  <button id="soundBtn" class="icon-btn" aria-label="Toggle sound" title="Sound on/off">🔊</button>
+</header>
+
+<main id="main">
+
+  <!-- START -->
+  <section id="screen-start" class="screen active" aria-labelledby="startTitle">
+    <div class="hero">
+      <p class="eyebrow">Free · 3 minutes · No sign-up</p>
+      <h1 id="startTitle">Can you spot the <span class="grad">scam?</span></h1>
+      <p class="lede">AI can fake a bank alert, a grandchild's voice, or a job offer in seconds. Play 10 quick scenarios and learn the tells — before it costs you.</p>
+      <button id="startBtn" class="btn btn-primary btn-lg">Start playing <span aria-hidden="true">→</span></button>
+      <p id="challengeNote" class="challenge-note" hidden></p>
+      <ul class="how">
+        <li><span aria-hidden="true">👀</span> Read a message, call or page</li>
+        <li><span aria-hidden="true">🤔</span> Decide: scam or safe?</li>
+        <li><span aria-hidden="true">💡</span> See the warning signs you missed</li>
+      </ul>
+    </div>
+    <aside class="tip-card">
+      <h2>Why this matters</h2>
+      <p>Scam losses hit a record last year, and AI has made the fakes cheaper and more convincing. The best defence is a trained eye — and a habit of slowing down.</p>
+      <p class="tip-small">Everything here is simulated. No links are clickable, no data is collected, and nothing is sent anywhere.</p>
+    </aside>
+  </section>
+
+  <!-- GAME -->
+  <section id="screen-game" class="screen" aria-labelledby="roundLabel">
+    <div class="hud">
+      <div class="hud-item"><span class="hud-label">Round</span><span id="roundNum" class="hud-value">1/10</span></div>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="progressBar"><div id="progressFill"></div></div>
+      <div class="hud-item hud-right"><span class="hud-label">Score</span><span id="scoreNow" class="hud-value">0</span></div>
+    </div>
+    <p id="streakBadge" class="streak" hidden>🔥 <span id="streakNum">0</span> in a row</p>
+
+    <article class="device" id="artifact" aria-live="polite">
+      <div class="device-head">
+        <span id="chIcon" class="ch-icon" aria-hidden="true">💬</span>
+        <div class="device-who">
+          <strong id="senderName">Sender</strong>
+          <span id="senderMeta">meta</span>
+        </div>
+        <span id="chLabel" class="ch-label">SMS</span>
+      </div>
+      <div id="subjectRow" class="subject" hidden><span id="subjectText"></span></div>
+      <div id="bodyText" class="body-text"></div>
+      <div id="urlBar" class="url-bar" hidden><span aria-hidden="true">🔗</span><span id="urlText"></span></div>
+    </article>
+
+    <p class="question" id="roundLabel">Is this a scam or is it safe?</p>
+    <div class="choices" id="choices">
+      <button class="choice choice-scam" data-answer="scam"><span aria-hidden="true">🚨</span> Scam</button>
+      <button class="choice choice-safe" data-answer="legit"><span aria-hidden="true">✅</span> Looks safe</button>
+    </div>
+  </section>
+
+  <!-- FEEDBACK -->
+  <section id="screen-feedback" class="screen" aria-labelledby="verdictTitle">
+    <div id="verdictBanner" class="verdict">
+      <span id="verdictIcon" aria-hidden="true">✅</span>
+      <div>
+        <h2 id="verdictTitle">Correct!</h2>
+        <p id="verdictSub">That's +10 points.</p>
+      </div>
+    </div>
+
+    <article class="device device-small" id="artifactReview">
+      <div class="device-head">
+        <span id="rChIcon" class="ch-icon" aria-hidden="true">💬</span>
+        <div class="device-who">
+          <strong id="rSenderName">Sender</strong>
+          <span id="rSenderMeta">meta</span>
+        </div>
+        <span id="rChLabel" class="ch-label">SMS</span>
+      </div>
+      <div id="rSubjectRow" class="subject" hidden><span id="rSubjectText"></span></div>
+      <div id="rBodyText" class="body-text"></div>
+      <div id="rUrlBar" class="url-bar" hidden><span aria-hidden="true">🔗</span><span id="rUrlText"></span></div>
+    </article>
+
+    <div id="flagsCard" class="flags-card">
+      <h3 id="flagsTitle">The warning signs</h3>
+      <ul id="flagsList" class="flags-list"></ul>
+    </div>
+
+    <div class="explain">
+      <h3>Why</h3>
+      <p id="explainText"></p>
+    </div>
+    <div class="safe-action">
+      <span aria-hidden="true">🛟</span>
+      <p><strong>What to do instead:</strong> <span id="safeText"></span></p>
+    </div>
+
+    <button id="nextBtn" class="btn btn-primary btn-lg">Next scenario <span aria-hidden="true">→</span></button>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="screen-results" class="screen" aria-labelledby="resultsTitle">
+    <div class="score-wrap">
+      <svg class="score-ring" viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+        <circle id="ringFg" class="ring-fg" cx="60" cy="60" r="52"></circle>
+      </svg>
+      <div class="score-center">
+        <span id="finalScore">0</span><span class="score-max">/100</span>
+      </div>
+    </div>
+    <h1 id="resultsTitle" class="grade">Scam Rookie</h1>
+    <p id="gradeBlurb" class="lede">You're getting started. A few tells are worth memorising.</p>
+
+    <div class="stats">
+      <div class="stat"><span id="statCorrect">0</span><small>correct</small></div>
+      <div class="stat"><span id="statStreak">0</span><small>best streak</small></div>
+      <div class="stat"><span id="statScams">0</span><small>scams caught</small></div>
+    </div>
+
+    <div class="share-row">
+      <button id="shareBtn" class="btn btn-primary">Share my score</button>
+      <button id="copyBtn" class="btn btn-ghost">Copy link</button>
+    </div>
+    <p id="shareHint" class="share-hint" aria-live="polite"></p>
+
+    <div class="result-actions">
+      <button id="replayBtn" class="btn btn-ghost">Play again</button>
+      <a class="btn btn-ghost" href="#tips">Scam-spotting cheat sheet</a>
+    </div>
+
+    <aside class="tip-card" id="tips">
+      <h2>Keep these five habits</h2>
+      <ol class="habits">
+        <li><strong>Slow down.</strong> Urgency is the scammer's main tool. Real organisations give you time.</li>
+        <li><strong>Verify on a channel you chose.</strong> Call the number on your card or type the official site yourself.</li>
+        <li><strong>Never share codes.</strong> A one-time code is a key to your account. No legitimate caller needs it.</li>
+        <li><strong>Check the address, not the name.</strong> Display names and caller ID are trivially faked.</li>
+        <li><strong>Ask someone.</strong> A second pair of eyes catches what urgency hides.</li>
+      </ol>
+    </aside>
+  </section>
+</main>
+
+<footer class="footer">
+  <p>ScamSense is a free educational game. All scenarios are fictional simulations.</p>
+  <p>Created for the <a id="poidhLink" href="https://poidh.xyz/base/bounty/1586" target="_blank" rel="noopener">POIDH “AI scam detection game” bounty</a> · <a id="repoLink" href="https://github.com/matrixneoaiagent/scamsense" target="_blank" rel="noopener">Open source (MIT)</a></p>
+  <p class="tip-small">If you think you've been scammed, contact your bank immediately and report it to your local fraud authority.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

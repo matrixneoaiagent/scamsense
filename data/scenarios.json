@@ -1,0 +1,424 @@
+{
+  "scenarios": [
+    {
+      "id": "voice-clone-grandchild-emergency",
+      "channel": "voice",
+      "difficulty": 2,
+      "sender": "Unknown Caller (Sounds like Leo)",
+      "senderMeta": "+1 (555) 014-7729",
+      "subject": null,
+      "body": "[Voice sounds exactly like your grandson Leo, slightly muffled]\n\nGrandma? Thank goodness you picked up. I got into a fender-bender near the highway and my phone broke—I'm calling from an officer's number.\n\nThe other driver won't call insurance if I pay for the bumper right now. Please don't tell Mom or Dad, they'll freak out. Can you buy two $500 gift cards at the store and read me the numbers?",
+      "verdict": "scam",
+      "redFlags": [
+        {
+          "snippet": "+1 (555) 014-7729",
+          "why": "The call comes from an unfamiliar number, not your grandson's saved contact."
+        },
+        {
+          "snippet": "my phone broke",
+          "why": "This common excuse explains why the caller is not using their real phone number."
+        },
+        {
+          "snippet": "Please don't tell Mom or Dad",
+          "why": "Scammers demand secrecy so you will not check the story with family first."
+        },
+        {
+          "snippet": "buy two $500 gift cards",
+          "why": "No real accident settlement, officer, or repair shop asks for gift cards."
+        }
+      ],
+      "explanation": "AI voice tools can clone a loved one's voice using just a few seconds of audio from online videos. Scammers pair that familiar voice with panic, secrecy, and instant payment methods like gift cards that cannot be reversed.",
+      "safeAction": "Hang up right away and call your grandson's saved number—or another family member—to verify he is safe."
+    },
+    {
+      "id": "deepfake-video-job-interview",
+      "channel": "video",
+      "difficulty": 3,
+      "sender": "Clara Vance — SwiftHire Talent",
+      "senderMeta": "Video Call • meet-swifthire.example",
+      "subject": null,
+      "body": "[On video, the recruiter's lips lag slightly behind her voice and her face blurs when she turns]\n\nHi! Thanks for joining our quick camera interview for the remote data clerk role. You're our top pick—$34/hour, flexible hours.\n\nSince HR is wrapping up today, we just need to run your background check and direct-deposit setup right now. Please enter your Social Security number and bank login in the chat form before we hang up.",
+      "verdict": "scam",
+      "redFlags": [
+        {
+          "snippet": "lips lag slightly behind her voice",
+          "why": "Audio-to-lip delay and facial blurring are classic signs of a live deepfake video filter."
+        },
+        {
+          "snippet": "meet-swifthire.example",
+          "why": "The call uses an unofficial lookalike link instead of an established company domain."
+        },
+        {
+          "snippet": "bank login in the chat form",
+          "why": "Real employers never ask for your online banking password to set up direct deposit."
+        }
+      ],
+      "explanation": "Scammers now use real-time deepfake video filters during fake job interviews to appear trustworthy on camera. Once they hook you with great pay, they rush you into handing over sensitive ID numbers or bank passwords.",
+      "safeAction": "End the video call without entering any personal or banking details, and verify the job directly on the company's official website."
+    },
+    {
+      "id": "ai-spearphishing-hoa-notice",
+      "channel": "email",
+      "difficulty": 3,
+      "sender": "Oakridge Neighborhood Board",
+      "senderMeta": "treasurer@oakridge-hoa-portal.example",
+      "subject": "Updated 2026 Oakridge Reserve Assessment & Portal Sign-In",
+      "body": "Hello Margaret,\n\nFollowing last Tuesday's board meeting on Maple Street repaving, we have posted the revised annual assessment schedule for Unit 14.\n\nBecause our payment processor changed this month, all homeowners must confirm their autopay details by Friday at 5:00 PM to avoid a $75 late fee.\n\nReview your statement here:\nhttps://oakridge-hoa-portal.example/confirm-autopay\n\nWarm regards,\nDaniel Hayes, Treasurer",
+      "verdict": "scam",
+      "redFlags": [
+        {
+          "snippet": "oakridge-hoa-portal.example",
+          "why": "The sender uses an unfamiliar lookalike domain instead of your HOA's known email address."
+        },
+        {
+          "snippet": "payment processor changed this month",
+          "why": "Claiming a sudden billing switch is a common excuse to harvest your card or bank details."
+        },
+        {
+          "snippet": "confirm their autopay details by Friday",
+          "why": "Artificial deadlines with late-fee threats pressure you to enter banking details without checking."
+        }
+      ],
+      "explanation": "AI writing tools help scammers craft polite, error-free emails that include local street names or events found online. Because there are no obvious typos, always verify billing changes through a trusted phone number or paper statement.",
+      "safeAction": "Do not click the link; call your HOA office or check your regular paper statement to see if anything actually changed."
+    },
+    {
+      "id": "fake-ceo-urgent-invoice",
+      "channel": "email",
+      "difficulty": 2,
+      "sender": "Arthur Pendelton (CEO)",
+      "senderMeta": "arthur.pendelton.exec@mail-post.example",
+      "subject": "Quick favor before my flight - Invoice #4819",
+      "body": "Hi there,\n\nI'm boarding a flight to Chicago right now and can't access my corporate card. Can you process the attached $2,450 vendor invoice for our Q4 audit before noon?\n\nPlease use the new ACH routing details listed at the bottom of the PDF, not the old ones in our system. Let me know once the wire goes out so I can update finance.\n\nSent from my phone\nArthur",
+      "verdict": "scam",
+      "redFlags": [
+        {
+          "snippet": "arthur.pendelton.exec@mail-post.example",
+          "why": "The display name says CEO, but the actual email address comes from an outside lookalike domain."
+        },
+        {
+          "snippet": "can't access my corporate card",
+          "why": "Claiming to be traveling and unreachable is meant to stop you from calling to confirm."
+        },
+        {
+          "snippet": "use the new ACH routing details",
+          "why": "Urgent requests to switch bank routing numbers for a payment are a classic business-email scam."
+        }
+      ],
+      "explanation": "In boss-impersonation scams, attackers pretend to be an executive stuck on a flight so you will not double-check by phone. They push you to bypass normal approval steps and wire money to a bank account they control.",
+      "safeAction": "Never change payment details or send money based on an email alone; call the sender on their known office number first."
+    },
+    {
+      "id": "fake-job-mobile-check-deposit",
+      "channel": "email",
+      "difficulty": 2,
+      "sender": "HarborGoods Remote Onboarding",
+      "senderMeta": "hr@harborgoods-careers.example",
+      "subject": "Welcome Aboard! Home Office Equipment Stipend",
+      "body": "Congratulations! We are thrilled to offer you the part-time Product Reviewer position ($28/hr, work from home).\n\nTo get your laptop and printer quickly, we've emailed you a printable $1,850 check. Please deposit it using your bank's mobile app today, then send $1,400 via instant transfer to our approved supply vendor so they ship tomorrow. Keep the extra $450 as your first week's advance!",
+      "verdict": "scam",
+      "redFlags": [
+        {
+          "snippet": "emailed you a printable $1,850 check",
+          "why": "Real companies buy equipment directly or reimburse later—they do not email checks for you to split."
+        },
+        {
+          "snippet": "deposit it using your bank's mobile app",
+          "why": "Banks often show mobile check funds early before discovering days later that the check is fake."
+        },
+        {
+          "snippet": "send $1,400 via instant transfer",
+          "why": "Transferring money to a supposed vendor sends your real cash straight to the scammer."
+        }
+      ],
+      "explanation": "Fake check scams rely on banking rules that make deposited funds appear available right away even before the check clears. When the fake check bounces days later, the bank takes the full amount back, leaving you out whatever you sent.",
+      "safeAction": "Do not deposit the check or send any money; delete the email and block the sender."
+    },
+    {
+      "id": "sms-fake-bank-fraud-alert",
+      "channel": "sms",
+      "difficulty": 1,
+      "sender": "Northwind Alert",
+      "senderMeta": "+1 (555) 019-4022",
+      "subject": null,
+      "body": "NORTHWIND BANK FRAUD ALERT: A $649.00 purchase at ElectroMart was flagged on your debit card. If you did NOT make this charge, tap here immediately to cancel and secure your account: http://northwind-verify-login.example/cancel",
+      "verdict": "scam",
+      "redFlags": [
+        {
+          "snippet": "+1 (555) 019-4022",
+          "why": "Real bank fraud alerts usually arrive from a short 5- or 6-digit code, not a random 10-digit number."
+        },
+        {
+          "snippet": "tap here immediately",
+          "why": "Panic-inducing urgency pushes you to tap before checking your account safely."
+        },
+        {
+          "snippet": "northwind-verify-login.example",
+          "why": "The web link leads to a lookalike login page designed to steal your banking password."
+        }
+      ],
+      "explanation": "Scammers send fake fraud texts hoping a scary dollar amount will make you tap their link without thinking. Once you sign in on their lookalike website, they capture your password and lock you out of your account.",
+      "safeAction": "Do not tap the link; flip over your bank card and call the official customer service number printed on the back."
+    },
+    {
+      "id": "sms-verification-code-hijack",
+      "channel": "sms",
+      "difficulty": 2,
+      "sender": "Neighbor Sam",
+      "senderMeta": "+1 (555) 017-3318",
+      "subject": null,
+      "body": "Hey! Sorry to bug you, it's Sam from down the block. I got locked out of my phone account and accidentally typed your number for the recovery text. Could you forward me the 6-digit security code you just received? I need it within 2 minutes before it expires!",
+      "verdict": "scam",
+      "redFlags": [
+        {
+          "snippet": "accidentally typed your number",
+          "why": "This common cover story explains why someone is asking for a private code sent to your phone."
+        },
+        {
+          "snippet": "forward me the 6-digit security code",
+          "why": "One-time codes are keys to your own account—sharing them lets someone else reset your password."
+        },
+        {
+          "snippet": "within 2 minutes before it expires",
+          "why": "A tight countdown pressures you to reply before realizing the code is for your own account."
+        }
+      ],
+      "explanation": "A scammer triggers a password reset on your account, which sends a one-time security code to your phone. Then they pretend to be a friend or buyer who made a typo so you will hand over the code that lets them take over.",
+      "safeAction": "Never share a 6-digit verification code with anyone; delete the message and call your neighbor on their saved number."
+    },
+    {
+      "id": "dm-romance-gold-investing",
+      "channel": "dm",
+      "difficulty": 3,
+      "sender": "Elena Maris",
+      "senderMeta": "@elena.maris.life",
+      "subject": null,
+      "body": "Good morning! I loved seeing your garden photos—reminds me of my aunt's place in Vermont. By the way, you mentioned wanting extra peace of mind for retirement. My uncle works in commodity analytics and showed me a private gold-trading app that safely earns 12% a month.\n\nIf you want, I can walk you through starting with just $300 on ClearLedger. No rush at all, I just care about you doing well.",
+      "verdict": "scam",
+      "redFlags": [
+        {
+          "snippet": "private gold-trading app",
+          "why": "Unfamiliar, invite-only trading apps often show fake profits while trapping every dollar you deposit."
+        },
+        {
+          "snippet": "safely earns 12% a month",
+          "why": "Guaranteed high monthly returns with zero risk do not exist in real investing."
+        },
+        {
+          "snippet": "starting with just $300",
+          "why": "Starting small builds false confidence before scammers push you to deposit larger savings."
+        }
+      ],
+      "explanation": "Long-con investment scammers spend weeks building warm friendships or romance online before casually mentioning an investing secret. Their fake app shows impressive gains on screen, then demands fees or taxes when you try to withdraw.",
+      "safeAction": "Keep online friendships separate from financial advice, never install unverified trading apps, and consult a trusted family member or licensed advisor."
+    },
+    {
+      "id": "dm-marketplace-overpayment",
+      "channel": "dm",
+      "difficulty": 1,
+      "sender": "Kevin Brooks",
+      "senderMeta": "@kbrooks_localdeals",
+      "subject": null,
+      "body": "Hi, I'll buy your oak dining table for the full $250! I'm out of town for work, so my mover will pick it up Saturday.\n\nI just sent $550 through QuickPay by mistake—could you please send the extra $300 to my mover's account right now so he confirms the pickup? Check your email for the QuickPay 'business upgrade' notice to release the funds!",
+      "verdict": "scam",
+      "redFlags": [
+        {
+          "snippet": "sent $550 through QuickPay by mistake",
+          "why": "Paying far above the asking price and blaming a mistake is the hallmark of an overpayment scam."
+        },
+        {
+          "snippet": "send the extra $300 to my mover",
+          "why": "You are asked to send real money to a third party before any verified funds reach your bank."
+        },
+        {
+          "snippet": "'business upgrade' notice to release",
+          "why": "Fake payment emails claiming you must pay or upgrade to unlock money are always scams."
+        }
+      ],
+      "explanation": "Marketplace scammers pretend to overpay and send fake emails saying your payment is pending an account upgrade or refund. If you send back the difference, the money comes straight from your pocket because the original payment never existed.",
+      "safeAction": "Accept only cash in person at pickup or verified payments visible inside your own banking app—never refund extra money."
+    },
+    {
+      "id": "social-crypto-giveaway-double",
+      "channel": "social",
+      "difficulty": 1,
+      "sender": "CoinLoom Official Event",
+      "senderMeta": "@CoinLoom_Global_Giveaway",
+      "subject": null,
+      "body": "🎉 BIGGEST COMMUNITY GIFT OF 2026! 🎉\nTo celebrate 5 million users, our founder is giving away $10,000,000 in digital coins for the next 45 minutes ONLY!\n\nHow to claim:\n1. Open our event portal: coinloom-double.example\n2. Send 0.1 to 2.0 coins to verify your wallet.\n3. Receive DOUBLE back automatically in 3 minutes!\n\nReply 'CLAIMED' below once sent! ✅",
+      "verdict": "scam",
+      "redFlags": [
+        {
+          "snippet": "next 45 minutes ONLY",
+          "why": "A short countdown is used to rush you before you check whether the promotion is real."
+        },
+        {
+          "snippet": "Send 0.1 to 2.0 coins to verify",
+          "why": "Legitimate giveaways never ask you to send money or crypto first to verify a wallet."
+        },
+        {
+          "snippet": "Receive DOUBLE back automatically",
+          "why": "Any promise to double your money or coins instantly is always a theft scheme."
+        }
+      ],
+      "explanation": "Giveaway scams flood social feeds with flashy announcements and fake comments claiming it worked. Once you transfer coins or money to verify your account, the transfer cannot be reversed and nothing comes back.",
+      "safeAction": "Scroll past any post promising to double money you send first, and report and block the account."
+    },
+    {
+      "id": "social-fake-disaster-charity",
+      "channel": "social",
+      "difficulty": 2,
+      "sender": "Heartland Storm Relief Fund",
+      "senderMeta": "@HeartlandRelief_Now",
+      "subject": null,
+      "body": "💔 Families in Pine County lost everything in last night's flooding. Pets and seniors are still waiting for warm meals tonight.\n\n100% of every dollar goes straight to local shelters—no overhead! Because our website is overwhelmed, please donate tonight via CashTag $StormHelpNow26 or buy digital gift cards and DM us the codes.\n\nPlease share before midnight! 🙏",
+      "verdict": "scam",
+      "redFlags": [
+        {
+          "snippet": "website is overwhelmed",
+          "why": "Saying the official website is down steers donors toward unverified personal payment handles."
+        },
+        {
+          "snippet": "CashTag $StormHelpNow26",
+          "why": "Peer-to-peer payment tags go to private individuals and offer no proof of nonprofit status."
+        },
+        {
+          "snippet": "buy digital gift cards and DM us",
+          "why": "Real registered charities never ask donors to send gift card codes over direct messages."
+        }
+      ],
+      "explanation": "Scammers exploit real disasters within hours by copying emotional photos and inventing urgent relief funds. They steer generous people toward untraceable cash apps or gift cards instead of verified nonprofit websites.",
+      "safeAction": "Donate only through established charities you look up independently, never through social media cash tags or gift cards."
+    },
+    {
+      "id": "social-ai-generated-profile",
+      "channel": "social",
+      "difficulty": 3,
+      "sender": "Dr. Julian Mercer",
+      "senderMeta": "@dr.julian.mercer.official",
+      "subject": null,
+      "body": "[Profile photo: smiling silver-haired doctor in a crisp coat; the stethoscope tube fades into his collar and his left hand has six fingers]\n\nAccount joined: 4 days ago • 14,200 followers\n\n\"After 30 years in cardiology, I'm finally sharing the $19 'natural artery reset' drops big clinics hide from seniors. Message me 'HEART'—only 12 bottles left today!\"",
+      "verdict": "scam",
+      "redFlags": [
+        {
+          "snippet": "left hand has six fingers",
+          "why": "Extra fingers and fading objects like stethoscopes are telltale clues of an AI-generated photo."
+        },
+        {
+          "snippet": "Account joined: 4 days ago • 14,200",
+          "why": "Thousands of followers on a brand-new account usually means fake bought followers."
+        },
+        {
+          "snippet": "clinics hide from seniors",
+          "why": "Claiming doctors are hiding a miracle cure is a common hook for bogus health products and billing traps."
+        }
+      ],
+      "explanation": "Scammers create realistic AI portraits of fake doctors or experts to sell unregulated supplements or steal card numbers on sketchy checkout pages. Always check hands, backgrounds, and how recently the account was created.",
+      "safeAction": "Do not message the account or buy health products from social ads; ask your own doctor or pharmacist about any treatment."
+    },
+    {
+      "id": "web-tech-support-popup",
+      "channel": "web",
+      "difficulty": 1,
+      "sender": "System Security Defender",
+      "senderMeta": "https://pc-defender-alert-99.example/scan",
+      "subject": null,
+      "body": "⚠️ CRITICAL SECURITY WARNING ⚠️\n\nYour computer has been LOCKED due to 5 detected viruses! Your photos, emails, and banking passwords are being uploaded right now.\n\nDO NOT CLOSE THIS WINDOW OR RESTART.\n\nCall Certified Support immediately at 1-800-555-0193 (Toll-Free) so a technician can remove the infection remotely.",
+      "verdict": "scam",
+      "redFlags": [
+        {
+          "snippet": "pc-defender-alert-99.example",
+          "why": "Real security alerts come from your device's built-in settings, not a random browser webpage."
+        },
+        {
+          "snippet": "DO NOT CLOSE THIS WINDOW",
+          "why": "Telling you not to close the browser keeps the scary fake warning on your screen longer."
+        },
+        {
+          "snippet": "1-800-555-0193",
+          "why": "Legitimate tech companies never display a phone number on a browser popup asking you to call."
+        }
+      ],
+      "explanation": "Full-screen browser popups use loud warnings and fake virus counts to frighten you into calling a scam call center. Once you call, they ask to install remote-control software so they can steal files or charge hundreds for fake repairs.",
+      "safeAction": "Close the browser tab or restart your computer—do not call any phone number shown on a popup."
+    },
+    {
+      "id": "web-qr-parking-ticket",
+      "channel": "web",
+      "difficulty": 2,
+      "sender": "City Parking Enforcement",
+      "senderMeta": "https://metropark-fine-pay.example/ticket-804",
+      "subject": null,
+      "body": "[Opened after scanning a QR code sticker stuck onto a street parking meter]\n\nMUNICIPAL PARKING CITATION #80412\nViolation: Expired Meter — $45.00\n\nPay within 1 hour to avoid a $120 towing & court surcharge.\n\nEnter Card Number, Expiration, Security Code, and ZIP below to clear your license plate immediately.",
+      "verdict": "scam",
+      "redFlags": [
+        {
+          "snippet": "QR code sticker stuck onto",
+          "why": "Scammers slap fake QR stickers over real parking signs and meters to lead drivers to bogus sites."
+        },
+        {
+          "snippet": "metropark-fine-pay.example",
+          "why": "Official city parking portals usually use a government .gov address rather than a random lookalike domain."
+        },
+        {
+          "snippet": "Pay within 1 hour to avoid a $120",
+          "why": "Real parking tickets give days or weeks to pay or contest, never a one-hour threat."
+        }
+      ],
+      "explanation": "In QR-code phishing, scammers stick fake QR codes on parking meters, menus, or paper flyers. Because a QR code hides the web address until you scan it, always check the address in your browser before entering any card numbers.",
+      "safeAction": "Close the page and check your city's official .gov website—or the printed parking app name—to see if any ticket actually exists."
+    },
+    {
+      "id": "legit-sms-parcel-delivery",
+      "channel": "sms",
+      "difficulty": 2,
+      "sender": "ParcelPost Updates",
+      "senderMeta": "55501",
+      "subject": null,
+      "body": "ParcelPost: Per your tracking request on parcelpost.example, package #PP-90421 (winter coat order) is out for delivery today between 1:00 PM and 4:00 PM. Reply STOP to opt out of texts. No action or payment needed.",
+      "verdict": "legit",
+      "redFlags": [],
+      "explanation": "You actively requested updates on this order, and the message includes your specific item and tracking number. Notice there is no payment demand, no urgent threat, and no suspicious link asking you to sign in.",
+      "safeAction": "No action is needed—simply wait for the delivery or check tracking inside the store app where you placed the order."
+    },
+    {
+      "id": "legit-sms-bank-alert-nolink",
+      "channel": "sms",
+      "difficulty": 1,
+      "sender": "Northwind Bank",
+      "senderMeta": "55588",
+      "subject": null,
+      "body": "Northwind Bank Alert: Your monthly statement for checking account ending in 4418 is ready. For your security, this message contains no links. Sign in through the Northwind app or type northwindbank.example into your browser to view it.",
+      "verdict": "legit",
+      "redFlags": [],
+      "explanation": "Clean bank notifications do not try to panic you or include clickable sign-in links. Instead, this text comes from your bank's short alert number, names only the last four digits of your account, and tells you to open the official app yourself.",
+      "safeAction": "Open your bank's official app directly from your home screen—or type their address yourself—if you want to view the statement."
+    },
+    {
+      "id": "legit-dm-friend-potluck",
+      "channel": "dm",
+      "difficulty": 2,
+      "sender": "Martha Jenkins",
+      "senderMeta": "@martha.j.gardens",
+      "subject": null,
+      "body": "Hey! Just wanted to check if you're still bringing your lemon bars to the book club potluck at Helen's on Thursday? Also, did your knee feel better after physical therapy this week? No rush, just making the snack list before I shop tomorrow morning!",
+      "verdict": "legit",
+      "redFlags": [],
+      "explanation": "Your friend references specific real-world details only she would know—like the book club potluck, Helen's house, and your physical therapy. Most importantly, she is not asking for money, gift cards, codes, or a click on any link.",
+      "safeAction": "Reply normally to your friend about Thursday's potluck."
+    },
+    {
+      "id": "legit-email-charity-receipt",
+      "channel": "email",
+      "difficulty": 3,
+      "sender": "BrightPath Community Food Bank",
+      "senderMeta": "receipts@brightpathfood.example",
+      "subject": "Thank you for your November monthly gift — Receipt #BP-2026-114",
+      "body": "Dear Nora,\n\nThank you for your recurring $25.00 donation processed on November 30, 2026 via Visa ending in 7190.\n\nReceipt #: BP-2026-114\nTax ID: 00-0000555 (501(c)(3) nonprofit)\n\nNo goods or services were provided in exchange for this contribution. Save this email for your year-end tax records. To adjust your recurring gift anytime, visit your donor page directly at brightpathfood.example.",
+      "verdict": "legit",
+      "redFlags": [],
+      "explanation": "This is a standard donation receipt matching a recurring $25 gift you already set up, listing your name, date, and card's last four digits. It does not ask you to verify your card, click a cancellation link, or reply with personal details.",
+      "safeAction": "Save the receipt in your tax folder if you recognize the recurring gift, or check your card statement to confirm the $25 charge."
+    }
+  ]
+}
